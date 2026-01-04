@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Termos de uso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --border:#e5e7eb;
+      --brand:#0ea5a6; /* teal for accents */
+      --ok:#16a34a;
+      --info-bg:#e8f0ff;
+      --info-text:#1d4ed8;
+      --warn-bg:#fff7ed;
+      --warn-text:#9a3412;
+      --danger-bg:#fee2e2;
+      --danger-text:#991b1b;
+      --soft-yellow:#fffde7;
+      --contact-bg:#ecfdf5;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+    .container{
+      max-width: 980px;
+      margin: 24px auto 80px;
+      padding: 0 20px;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .back{
+      display:inline-flex; align-items:center; gap:12px;
+      font-weight:600; color:var(--brand);
+      padding:10px 12px; border-radius:12px;
+      background:#eefbf9;
+      border:1px solid #d6f3ef;
+    }
+    .back svg{width:22px;height:22px}
+    .header-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      box-shadow:0 8px 24px rgba(10,10,10,.04);
+      border-radius:18px;
+      padding:22px;
+      margin:14px 0 22px;
+    }
+    .title{
+      margin:6px 0 6px;
+      font-size: clamp(28px, 6vw, 48px);
+      line-height:1.1;
+      font-weight:800;
+      letter-spacing:-0.02em;
+    }
+    .updated{
+      color:var(--muted);
+      font-weight:600;
+      margin-bottom: 0;
+      font-size: 18px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      box-shadow:0 8px 24px rgba(10,10,10,.04);
+      border-radius:18px;
+      padding:28px;
+      margin: 0 0 22px 0;
+    }
+    .section-title{
+      display:flex; align-items:center; gap:12px;
+      font-size: clamp(22px, 4.3vw, 34px);
+      font-weight:800; letter-spacing:-0.01em;
+      margin: 6px 0 16px;
+    }
+    .section-title .icon{
+      width:28px;height:28px;border-radius:9px;
+      display:grid; place-items:center;
+      background:#eef2ff; color:#2563eb;
+    }
+    .section-title .icon.ok{background:#e8fff1;color:var(--ok)}
+    .section-title .icon.scale{background:#f3e8ff;color:#7c3aed}
+    .lead{
+      font-size:18px;
+      color:#233044;
+    }
+    .alert{
+      background:var(--danger-bg);
+      color:var(--danger-text);
+      padding:18px 20px;
+      border-radius:14px;
+      border:1px solid #fecaca;
+      font-weight:700;
+      margin-top: 16px;
+    }
+    h3{
+      font-size: clamp(18px, 3.4vw, 24px);
+      margin:18px 0 8px;
+    }
+    ul{margin:8px 0 0 20px; padding:0}
+    li{margin:6px 0}
+    .note{
+      background: var(--info-bg);
+      color: var(--info-text);
+      padding:16px 18px;
+      border-radius:14px;
+      border:1px solid #dbe7ff;
+      font-weight:600;
+      margin-top: 16px;
+    }
+    .subhead{
+      font-size: clamp(20px, 4vw, 32px);
+      font-weight:800;
+      margin: 22px 0 10px;
+    }
+    .limit-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:16px;
+    }
+    @media (min-width:720px){
+      .limit-grid{grid-template-columns: repeat(2, minmax(0,1fr));}
+    }
+    .limit{
+      border-radius:16px;
+      padding:18px;
+      border:1px solid #ffe0b2;
+      background:#fff7e6;
+    }
+    .limit h4{margin:0 0 6px; font-size:18px; font-weight:800; color:#9a3412}
+    .limit.yellow{background:#fffbea;border-color:#fef3c7;color:#7c4a03}
+    .limit.yellow h4{color:#7c4a03}
+    .limit.red{background:#feecec;border-color:#fecaca;color:#991b1b}
+    .limit.red h4{color:#991b1b}
+    .contact{
+      background:#ecfdf5;
+      border-radius:16px;
+      padding:20px 22px;
+      border:1px solid #c7f3df;
+    }
+    .footer-space{height:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+      Voltar ao início
+    </a>
+
+    <div class="header-card">
+      <h1 class="title">Termos de uso</h1>
+      <div class="updated">Última atualização: Abril de 2025</div>
+    </div>
+
+    <!-- Aceitação dos termos -->
+    <section class="card">
+      <div class="section-title">
+        <span class="icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 3h16v14H4zM7 19h10v2H7z"/>
+          </svg>
+        </span>
+        <span>Aceitação dos termos</span>
+      </div>
+      <p class="lead">
+        Ao acessar e utilizar nossa plataforma de simulação, você concorda em cumprir e estar vinculado a estes termos de uso. Se você não concordar com qualquer parte destes termos, não deve utilizar nossos serviços. Estes termos constituem um acordo legal entre você e nossa empresa.
+      </p>
+      <div class="alert">
+        AVISO IMPORTANTE: Esta plataforma oferece apenas simulações para fins informativos e educacionais. NÃO somos uma instituição financeira. NÃO oferecemos empréstimos, financiamentos, cartões de crédito ou qualquer produto financeiro. NÃO intermediamos operações de crédito. NÃO temos nenhum tipo de vínculo com a Serasa.
+      </div>
+    </section>
+
+    <!-- Descrição dos serviços -->
+    <section class="card">
+      <div class="section-title">
+        <span class="icon ok" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+        </span>
+        <span>Descrição dos serviços</span>
+      </div>
+      <p>Nossa plataforma oferece exclusivamente serviços de simulação que incluem:</p>
+      <ul>
+        <li>Simulações educativas e informativas</li>
+        <li>Calculadoras e ferramentas de análise</li>
+        <li>Conteúdo educacional sobre planejamento financeiro</li>
+        <li>Orientações gerais sobre produtos financeiros do mercado</li>
+        <li>Suporte técnico da plataforma</li>
+      </ul>
+      <div class="note">
+        <strong>Importante:</strong> Todas as simulações são meramente ilustrativas e não constituem oferta, proposta ou garantia de aprovação de qualquer produto financeiro. Os resultados são baseados exclusivamente nas informações fornecidas pelo usuário.
+      </div>
+    </section>
+
+    <!-- Responsabilidades do usuário -->
+    <section class="card">
+      <div class="section-title">
+        <span class="icon scale" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3l7 4-7 4-7-4 7-4zm0 8v9m-5-9v6m10-6v6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          </svg>
+        </span>
+        <span>Responsabilidades do usuário</span>
+      </div>
+      <p><strong>Você se compromete a:</strong></p>
+      <ul>
+        <li>Fornecer informações verdadeiras, precisas e atualizadas</li>
+        <li>Manter a confidencialidade de suas credenciais de acesso</li>
+        <li>Utilizar os serviços apenas para fins legítimos e educacionais</li>
+        <li>Não tentar acessar áreas restritas da plataforma</li>
+        <li>Respeitar os direitos de propriedade intelectual</li>
+        <li>Não utilizar a plataforma para atividades fraudulentas</li>
+        <li>Compreender que as simulações são apenas informativas</li>
+      </ul>
+
+      <p class="subhead">Você não deve:</p>
+      <ul>
+        <li>Compartilhar suas credenciais com terceiros</li>
+        <li>Tentar comprometer a segurança da plataforma</li>
+        <li>Usar robôs ou scripts automatizados</li>
+        <li>Reproduzir ou distribuir conteúdo sem autorização</li>
+        <li>Interferir no funcionamento normal dos serviços</li>
+        <li>Interpretar as simulações como ofertas reais de crédito</li>
+      </ul>
+    </section>
+
+    <!-- Limitações e isenções -->
+    <section class="card">
+      <div class="section-title">
+        <span class="icon" aria-hidden="true" style="background:#fff1f2;color:#e11d48">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l10 18H2L12 2zm-1 7h2v5h-2V9zm0 6h2v2h-2v-2z"/>
+          </svg>
+        </span>
+        <span>Limitações e isenções</span>
+      </div>
+
+      <div class="limit-grid">
+        <div class="limit">
+          <h4>Limitação de responsabilidade</h4>
+          <div>Nossa responsabilidade é limitada ao fornecimento da plataforma de simulação. Não nos responsabilizamos por decisões tomadas com base nas simulações, danos indiretos ou consequências de interpretações incorretas dos resultados.</div>
+        </div>
+        <div class="limit yellow">
+          <h4>Disponibilidade dos serviços</h4>
+          <div>Embora nos esforcemos para manter a plataforma sempre disponível, não garantimos operação ininterrupta. Manutenções programadas serão comunicadas previamente.</div>
+        </div>
+        <div class="limit red">
+          <h4>Isenção de responsabilidade financeira</h4>
+          <div>Não somos responsáveis por aprovações, negativas ou condições oferecidas por instituições financeiras. Não garantimos a obtenção de crédito ou financiamento por terceiros.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modificações dos termos -->
+    <section class="card">
+      <div class="section-title">
+        <span class="icon" aria-hidden="true" style="background:#e0f2fe;color:#0369a1">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 2h9l3 3v15a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zM6 6h12M6 10h12M6 14h8"/>
+          </svg>
+        </span>
+        <span>Modificações dos termos</span>
+      </div>
+      <p>Reservamo-nos o direito de modificar estes termos de uso a qualquer momento. As alterações entrarão em vigor imediatamente após a publicação na plataforma. É sua responsabilidade revisar periodicamente estes termos.</p>
+      <p>O uso continuado da plataforma após as modificações constitui aceitação dos novos termos.</p>
+    </section>
+
+    <!-- Dúvidas sobre os termos -->
+    <section class="card">
+      <div class="section-title">
+        <span class="icon" aria-hidden="true" style="background:#ecfeff;color:#0ea5a6">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 100 18 9 9 0 000-18zm-1 7a3 3 0 116 0c0 2-3 2-3 4h-2c0-3 3-3 3-4a1 1 0 10-2 0H11zm1 6h2v2h-2v-2z"/>
+          </svg>
+        </span>
+        <span>Dúvidas sobre os termos</span>
+      </div>
+      <div class="contact">
+        <p>Se você tiver dúvidas sobre estes termos de Uso, entre em contato conosco:</p>
+        <p><strong>E-mail:</strong> <a href="https://inicio.transportestrindadelogistica.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="08627d7a616c616b67487b61657d64696b6967266b6765266a7a">[email&#160;protected]</a></p>
+        <p><strong>Telefone:</strong> (11) 3000-0000</p>
+        <p><strong>Horário de atendimento:</strong> Segunda a sexta, das 9h às 18h</p>
+      </div>
+    </section>
+
+    <div class="footer-space"></div>
+  </div>
+<script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
