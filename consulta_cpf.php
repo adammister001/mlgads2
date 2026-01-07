@@ -1,5 +1,15 @@
 <?php
+// Habilita CORS
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
 header('Content-Type: application/json');
+
+// Responde requisições OPTIONS (preflight)
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
 
 $cpf = $_POST['cpf'] ?? '';
 
@@ -13,8 +23,7 @@ if (strlen($cpf) !== 11) {
     exit;
 }
 
-$token = '261207b9-0ec2-468a-ac04-f9d38a51da88';
-$url = "https://api.amnesiatecnologia.rocks/?token={$token}&cpf={$cpf}";
+$url = "https://api.arkz.tech/api/cpf/paullylindo/{$cpf}";
 
 $ch = curl_init($url);
 curl_setopt_array($ch, [
@@ -38,7 +47,7 @@ if (!$response || $httpCode !== 200) {
 
 $data = json_decode($response, true);
 
-if (!isset($data['DADOS']['cpf'])) {
+if (!isset($data['cpf'])) {
     echo json_encode([
         'success' => false,
         'error' => 'CPF não encontrado'
@@ -49,9 +58,9 @@ if (!isset($data['DADOS']['cpf'])) {
 echo json_encode([
     'success' => true,
     'data' => [
-        'cpf' => $data['DADOS']['cpf'],
-        'nome' => $data['DADOS']['nome'] ?? '',
-        'nascimento' => $data['DADOS']['data_nascimento'] ?? '',
-        'sexo' => $data['DADOS']['sexo'] ?? ''
+        'cpf' => $data['cpfformatado'] ?? $data['cpf'],
+        'nome' => $data['nome'] ?? '',
+        'nascimento' => $data['nascimento'] ?? '',
+        'mae' => trim($data['mae'] ?? '')
     ]
 ]);
